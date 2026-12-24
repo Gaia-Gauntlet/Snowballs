@@ -1,0 +1,19 @@
+{
+  "ApplicationEffects": {
+    "Particles": [
+      {
+        "SystemId": "Stunned",
+        "TargetEntityPart": "Self",
+        "TargetNodeName": "Head",
+        "PositionOffset": {
+          "Y": 0.5
+        }
+      }
+    ],
+    "HorizontalSpeedMultiplier": 0.35,
+    "EntityBottomTint": "#00bcff",
+    "ScreenEffect": "ScreenEffects/Snow.png"
+  },
+  "OverlapBehavior": "Overwrite",
+  "Duration": 3
+}

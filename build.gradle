@@ -1,0 +1,79 @@
+plugins {
+    id 'idea'
+    id 'java'
+    id 'com.gradleup.shadow' version '9.4.2'
+    id 'com.azuredoom.hytale-tools' version '1.0.+'
+    id 'com.azuredoom.hytalepublisher' version '1.+'
+}
+
+group = project.group
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(java_version)
+}
+
+base {
+  archivesName = project.mod_name.toString()
+}
+
+configurations {
+    shadowBundle
+    implementation.extendsFrom(shadowBundle)
+}
+
+def lombokVersion = "1.18.40"
+dependencies {
+    compileOnly("org.jetbrains:annotations:26.1.0")
+    compileOnly("org.jspecify:jspecify:1.0.0")
+    testImplementation("org.junit.jupiter:junit-jupiter:5.11.4")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+
+    compileOnly("org.projectlombok:lombok:$lombokVersion")
+    annotationProcessor("org.projectlombok:lombok:$lombokVersion")
+}
+
+hytaleTools {
+    javaVersion = project.java_version as Integer
+    hytaleVersion = project.hytale_version.toString()
+    manifestServerVersion = project.manifestServerVersion.toString()
+    manifestGroup = project.manifest_group.toString()
+    modId = project.mod_id.toString()
+    modDescription = project.mod_description.toString()
+    modUrl = project.mod_url.toString()
+    mainClass = project.main_class.toString()
+    modCredits = project.mod_author.toString()
+    manifestDependencies = project.manifest_dependencies.toString()
+    manifestOptionalDependencies = project.manifest_opt_dependencies.toString()
+    disabledByDefault = project.disabled_by_default.toString().toBoolean()
+    includesPack = project.includes_pack.toString().toBoolean()
+    injectServerJavadocsIntoSources = project.inject_server_javadocs_into_sources.toString().toBoolean()
+    generateAssetsBinary = project.generateAssetsBinary.toString().toBoolean()
+    patchline = project.patchline.toString()
+}
+
+hytalePublisher {
+    version = project.version
+    releaseType = project.release_type.toString()
+    changelogFile = "changelog.md"
+    gameVersion = project.hytale_version.toString()
+
+    github {
+        enabled = true
+        generateReleaseNotes = true
+        includeSourcesJar = false
+        includeJavadocJar = false
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+tasks.named('jar') {
+    archiveClassifier.set('plain')
+}
+
+tasks.named('shadowJar') {
+    archiveClassifier.set('')
+    configurations = [project.configurations.shadowBundle]
+}

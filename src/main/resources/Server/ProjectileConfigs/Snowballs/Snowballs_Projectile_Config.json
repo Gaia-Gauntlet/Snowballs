@@ -1,0 +1,61 @@
+{
+  "Model": "Snowballs_Projectile",
+  "Physics": {
+    "Type": "Standard",
+    "Gravity": 18,
+    "TerminalVelocityAir": 50,
+    "TerminalVelocityWater": 12,
+    "RotationMode": "VelocityDamped",
+    "Bounciness": 0,
+    "SticksVertically": true
+  },
+  "LaunchForce": 24,
+  "SpawnOffset": {
+    "X": 0,
+    "Y": 0,
+    "Z": 0
+  },
+  "SpawnRotationOffset": {
+    "Pitch": 8,
+    "Yaw": 0,
+    "Roll": 0
+  },
+  "Interactions": {
+    "ProjectileHit": {
+      "Cooldown": {
+        "Cooldown": 0
+      },
+      "Interactions": [
+        "Snowballs_Hit",
+        {
+          "Type": "RemoveEntity",
+          "Entity": "User"
+        }
+      ]
+    },
+    "ProjectileMiss": {
+      "Cooldown": {
+        "Cooldown": 0
+      },
+      "Interactions": [
+        {
+          "Type": "Simple",
+          "Effects": {
+            "WorldSoundEventId": "Snowballs_Impact",
+            "Particles": [
+              {
+                "SystemId": "Snowballs_Impact",
+                "TargetEntityPart": "Entity",
+                "DetachedFromModel": true
+              }
+            ]
+          }
+        },
+        {
+          "Type": "RemoveEntity",
+          "Entity": "User"
+        }
+      ]
+    }
+  }
+}

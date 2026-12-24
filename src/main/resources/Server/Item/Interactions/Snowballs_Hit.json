@@ -1,0 +1,56 @@
+{
+  "Type": "DamageEntity",
+  "DamageCalculator": {
+    "BaseDamage": {
+      "Physical": 0
+    }
+  },
+  "DamageEffects": {
+    "Knockback": {
+      "Type": "Force",
+      "Force": 3,
+      "Direction": {
+        "Y": 0.5,
+        "Z": -1
+      },
+      "VelocityType": "Add"
+    },
+    "WorldParticles": [
+      {
+        "SystemId": "Snowballs_Impact"
+      }
+    ],
+    "WorldSoundEventId": "Snowballs_Impact"
+  },
+  "TargetedDamage": {
+    "Head": {
+      "DamageEffects": {
+        "Knockback": {
+          "Type": "Force",
+          "Force": 3,
+          "Direction": {
+            "Y": 0.5,
+            "Z": -1
+          },
+          "VelocityType": "Add"
+        },
+        "WorldParticles": [
+          {
+            "SystemId": "Snowballs_Headshot"
+          }
+        ],
+        "WorldSoundEventId": "Snowballs_Headshot"
+      },
+      "Next": {
+        "Type": "ApplyEffect",
+        "EffectId": "Snowball_Stunned_Headshot",
+        "Entity": "Target"
+      }
+    }
+  },
+  "Next": {
+    "Type": "ApplyEffect",
+    "EffectId": "Snowball_Stunned",
+    "Entity": "Target"
+  }
+}

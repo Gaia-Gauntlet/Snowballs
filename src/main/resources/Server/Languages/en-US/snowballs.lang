@@ -1,0 +1,19 @@
+items.Snowballs_Snowball.name = Snowball
+items.Snowballs_Snowball.description = Throw it at the other team to slow them down. Headshots turn them into a snowman!
+items.Snowballs_Big_Snowball.name = Packed Snowball
+items.Snowballs_Big_Snowball.description = A whole avalanche in your hands. Bursts into a huge, harmless puff of snow.
+items.Snowballs_Pile.name = Snowball Pile
+items.Snowballs_Pile.description = Take a handful of snowballs. Collected piles return after a short rest; broken piles stay gone.
+items.Snowballs_Packed_Snowball.name = Packed Snowball
+items.Snowballs_Packed_Snowball.description = Pick up this giant snowball and throw a snowstorm.
+items.Snowballs_Secret_Snowflake.name = Secret Snowflake
+items.Snowballs_Secret_Snowflake.description = Place a secret for explorers. Each player can find it once with a well-aimed snowball.
+interactionHints.takeSnowballs = Press [{key}] to take snowballs
+
+tricks.longShot = Long Shot
+tricks.skyball = Skyball
+tricks.airShot = Air Shot
+tricks.airborneTarget = Airborne Target
+tricks.doubleHit = Double Hit
+tricks.returnFire = Return Fire
+tricks.bullseye = Bullseye

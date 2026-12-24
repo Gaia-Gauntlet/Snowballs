@@ -1,0 +1,25 @@
+{
+  "RequireNewClick": true,
+  "ClickQueuingTimeout": 0,
+  "Cooldown": {
+    "Cooldown": 0.25
+  },
+  "Interactions": [
+    {
+      "Type": "ModifyInventory",
+      "AdjustHeldItemQuantity": -1
+    },
+    {
+      "Type": "Projectile",
+      "Config": "Snowballs_Projectile_Config",
+      "Lifetime": 8,
+      "OnItemChangeBehavior": "Ignore",
+      "Effects": {
+        "ItemPlayerAnimationsId": "Snowballs",
+        "ItemAnimationId": "Throw",
+        "WorldSoundEventId": "SFX_Unarmed_Swing",
+        "LocalSoundEventId": "SFX_Unarmed_Swing"
+      }
+    }
+  ]
+}
