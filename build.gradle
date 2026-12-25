@@ -44,6 +44,7 @@ hytaleTools {
     modCredits = project.mod_author.toString()
     manifestDependencies = project.manifest_dependencies.toString()
     manifestOptionalDependencies = project.manifest_opt_dependencies.toString()
+    curseforgeId = project.curseforgeID.toString()
     disabledByDefault = project.disabled_by_default.toString().toBoolean()
     includesPack = project.includes_pack.toString().toBoolean()
     injectServerJavadocsIntoSources = project.inject_server_javadocs_into_sources.toString().toBoolean()
@@ -56,6 +57,22 @@ hytalePublisher {
     releaseType = project.release_type.toString()
     changelogFile = "changelog.md"
     gameVersion = project.hytale_version.toString()
+
+    modtale {
+        enabled = false
+        projectId = project.modtale_uuid.toString()
+        patchline = project.patchline.toString()
+    }
+
+    curseforge {
+        enabled = false
+        projectId = project.curseforgeID.toString()
+    }
+
+    modifold {
+        enabled = false
+        projectId = project.modifold_id.toString()
+    }
 
     github {
         enabled = true
